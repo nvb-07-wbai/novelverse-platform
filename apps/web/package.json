@@ -1,0 +1,36 @@
+{
+  "name": "@novelverse/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@novelverse/shared": "workspace:*",
+    "dexie": "^4.4.7",
+    "diff-match-patch": "^1.0.5",
+    "dompurify": "^3.5.0",
+    "firebase": "^12.19.0",
+    "marked": "^18.3.0",
+    "minisearch": "^7.2.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/diff-match-patch": "^1.0.36",
+    "@types/dompurify": "^3.2.0",
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^5.1.4",
+    "jsdom": "^31.0.1",
+    "vite": "^7.3.1",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

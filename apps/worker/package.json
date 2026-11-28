@@ -1,0 +1,26 @@
+{
+  "name": "@novelverse/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cli": "tsx src/cli.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@novelverse/shared": "workspace:*",
+    "cheerio": "^1.2.0",
+    "firebase-admin": "^14.5.1",
+    "googleapis": "^190.0.0",
+    "jszip": "^3.10.2",
+    "pino": "^10.4.0",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1"
+  }
+}

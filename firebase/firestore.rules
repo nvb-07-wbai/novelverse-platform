@@ -1,0 +1,167 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function hasVerifiedEmail() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string;
+    }
+
+    function memberPath() {
+      return /databases/$(database)/documents/members/$(request.auth.token.email.lower());
+    }
+
+    function memberData() {
+      return get(memberPath()).data;
+    }
+
+    function active() {
+      return hasVerifiedEmail()
+        && exists(memberPath())
+        && memberData().status == 'active';
+    }
+
+    function owner() {
+      return active() && memberData().role == 'owner';
+    }
+
+    function self(uid) {
+      return active() && request.auth.uid == uid;
+    }
+
+    function sharedStory(storyId) {
+      return get(/databases/$(database)/documents/stories/$(storyId)).data.visibility == 'shared';
+    }
+
+    function settingsVoice() {
+      return get(/databases/$(database)/documents/settings/tts).data.voiceProfileId;
+    }
+
+    match /members/{email} {
+      allow read: if owner() || (active() && email == request.auth.token.email.lower());
+      allow write: if owner();
+    }
+
+    match /profiles/{uid} {
+      allow read, delete: if self(uid);
+      allow create: if self(uid)
+        && request.resource.data.get('uid', '') == uid
+        && request.resource.data.get('email', '').lower() == request.auth.token.email.lower();
+      allow update: if self(uid)
+        && request.resource.data.get('uid', uid) == uid
+        && request.resource.data.get('email', request.auth.token.email).lower() == request.auth.token.email.lower()
+        && (!('email' in resource.data) || request.resource.data.get('email', resource.data.email).lower() == resource.data.email.lower())
+        && (!('uid' in resource.data) || request.resource.data.get('uid', resource.data.uid) == resource.data.uid);
+
+      match /shelf/{storyId} {
+        allow read, write: if self(uid);
+      }
+    }
+
+    match /progress/{progressId} {
+      allow read, delete: if active() && (progressId.matches(request.auth.uid + '_.*') || resource.data.get('uid', '') == request.auth.uid);
+      allow create, update: if active() && progressId.matches(request.auth.uid + '_.*') && request.resource.data.get('uid', '') == request.auth.uid;
+    }
+
+    match /catalog/{docId} {
+      allow read: if owner() || (active() && (docId == 'shared' || docId.matches('shared_[0-9]+')));
+      allow write: if owner();
+    }
+
+    match /tags/{tagId} {
+      allow read: if active();
+      allow write: if owner();
+    }
+
+    match /stories/{storyId} {
+      allow read: if owner() || (active() && resource.data.visibility == 'shared');
+      allow write: if owner();
+
+      match /chapters/{chapterNo} {
+        allow read: if owner() || (active() && sharedStory(storyId));
+        allow write: if owner();
+      }
+
+      match /glossary/{termId} {
+        allow read, write: if owner();
+      }
+    }
+
+    match /assets/{assetId} {
+      allow read: if owner() || (active() && resource.data.folder == 'library');
+      allow write: if owner();
+    }
+
+    match /audioAssets/{audioKey} {
+      allow read: if active();
+      allow write: if owner();
+    }
+
+    match /settings/{settingKey} {
+      allow read: if active();
+      allow write: if owner();
+    }
+
+    match /jobs/{jobId} {
+      allow create: if owner() || (
+        active()
+        && request.resource.data.keys().hasOnly([
+          'type', 'payload', 'status', 'priority', 'attempts', 'maxAttempts', 'runAfter', 'createdBy', 'createdAt'
+        ])
+        && request.resource.data.type == 'tts'
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'queued'
+        && request.resource.data.attempts == 0
+        && request.resource.data.maxAttempts == 3
+        && request.resource.data.priority is number
+        && request.resource.data.priority >= 0
+        && request.resource.data.payload.keys().hasOnly(['storyId', 'chapterNo'])
+        && request.resource.data.payload.storyId is string
+        && request.resource.data.payload.chapterNo is int
+        && jobId == ('tts:' + request.resource.data.payload.storyId + ':' + string(request.resource.data.payload.chapterNo) + ':' + settingsVoice())
+        && sharedStory(request.resource.data.payload.storyId)
+      );
+      allow get: if owner() || (active() && (resource == null || resource.data.createdBy == request.auth.uid));
+      allow list: if owner() || (active() && resource.data.createdBy == request.auth.uid);
+      allow update: if owner()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'payload', 'attempts', 'runAfter']);
+    }
+
+    match /aiCalls/{callId} {
+      allow read: if owner();
+      allow write: if false;
+    }
+
+    match /aiUsageDaily/{date} {
+      allow read: if owner();
+      allow write: if false;
+    }
+
+    match /workers/{workerId} {
+      allow read: if owner();
+      allow write: if false;
+    }
+
+    match /auditLog/{logId} {
+      allow read: if owner();
+      allow write: if false;
+    }
+
+    match /skills/{skillId} {
+      allow read, write: if owner();
+    }
+
+    match /studioProjects/{projectId} {
+      allow read, write: if owner();
+
+      match /{subcollection}/{docId} {
+        allow read, write: if owner();
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

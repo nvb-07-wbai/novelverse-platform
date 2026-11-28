@@ -1,0 +1,32 @@
+[
+  {
+    "id": "rule-no-resurrection",
+    "kind": "hard_rule",
+    "title": "Người chết không thể hồi sinh",
+    "body": "Bất kỳ nhân vật nào đã xác nhận tử vong đều không được sống lại bằng thể xác thật."
+  },
+  {
+    "id": "rule-realm-step",
+    "kind": "power_system",
+    "title": "Thang tu vi tuần tự",
+    "body": "Luyện Khí -> Trúc Cơ -> Kim Đan -> Nguyên Anh. Không được nhảy cóc quá một đại cảnh giới trong một trận."
+  },
+  {
+    "id": "char-ly-han",
+    "kind": "character",
+    "title": "Lý Hàn — Luyện Khí tầng 3, sư phụ Trần Mặc đã tử vong ở chương 0",
+    "body": "Sư phụ Trần Mặc đã hy sinh trước khi truyện bắt đầu. Lý Hàn mang vết sẹo ở vai trái."
+  },
+  {
+    "id": "rule-no-modern-tech",
+    "kind": "hard_rule",
+    "title": "Thế giới cổ phong thuần túy",
+    "body": "Tuyệt đối không xuất hiện súng ống, điện thoại, xe hơi hay công nghệ hiện đại."
+  },
+  {
+    "id": "timeline-eclipse",
+    "kind": "timeline",
+    "title": "Nhật thực Huyết Nguyệt",
+    "body": "Lễ tế Huyết Nguyệt chỉ diễn ra 10 năm một lần vào ngày rằm tháng Bảy."
+  }
+]

@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+.secrets/
+
+# Build & Runtime Outputs
+dist/
+logs/
+backups/
+tmp/
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db

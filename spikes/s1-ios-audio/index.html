@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>NovelVerse S1 — Thử nghiệm nghe nền iOS</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; max-width: 540px; margin: 24px auto; padding: 0 16px; line-height: 1.5; }
+      .card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; margin-top: 16px; }
+      button { padding: 10px 14px; font-size: 16px; margin-right: 8px; margin-top: 8px; cursor: pointer; }
+      audio { width: 100%; margin-top: 12px; }
+      pre { background: #f6f8fa; padding: 10px; border-radius: 8px; overflow-x: auto; font-size: 12px; max-height: 220px; }
+    </style>
+  </head>
+  <body>
+    <h1>S1: Gói phiên nghe iOS</h1>
+    <p>Thử nghiệm ghép 3 file MP3 CBR 64 kbps không ID3 thành 1 Blob liên tục.</p>
+    <div class="card">
+      <div><strong>Chương đang phát:</strong> <span id="chapter-label">Chưa tải</span></div>
+      <div><strong>Vị trí:</strong> <span id="time-label">0:00 / 0:00</span></div>
+      <div>
+        <button id="btn-load">1. Tải &amp; Ghép gói</button>
+        <button id="btn-prev" disabled>Chương trước</button>
+        <button id="btn-next" disabled>Chương sau</button>
+      </div>
+      <audio id="player" controls playsinline></audio>
+    </div>
+    <div class="card">
+      <strong>Nhật ký sự kiện (kiểm tra khi mở lại màn hình):</strong>
+      <pre id="log"></pre>
+    </div>
+    <script type="module" src="./bundle.js"></script>
+  </body>
+</html>

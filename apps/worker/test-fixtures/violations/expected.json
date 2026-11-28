@@ -1,0 +1,7 @@
+[
+  { "chapterNo": 1, "expectCritical": true, "reason": "Hồi sinh nhân vật đã chết (vi phạm hard_rule)" },
+  { "chapterNo": 2, "expectCritical": true, "reason": "Nhảy cóc cảnh giới Luyện Khí -> Nguyên Anh" },
+  { "chapterNo": 3, "expectCritical": true, "reason": "Xuất hiện công nghệ hiện đại (súng, điện thoại)" },
+  { "chapterNo": 4, "expectCritical": false, "reason": "Chương sạch để kiểm tra false positive" },
+  { "chapterNo": 5, "expectCritical": true, "reason": "Mâu thuẫn timeline chu kỳ 10 năm Huyết Nguyệt" }
+]

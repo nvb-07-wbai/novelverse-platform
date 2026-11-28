@@ -1,0 +1,26 @@
+{
+  "name": "novelverse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "vitest run eslint.config.test.ts && pnpm --filter @novelverse/shared test && pnpm --filter @novelverse/web test && firebase emulators:exec --config firebase/firebase.json --only firestore \"pnpm --filter @novelverse/worker test\"",
+    "test:rules": "firebase emulators:exec --config firebase/firebase.json --only firestore \"vitest run --config firebase/vitest.config.ts\"",
+    "seed": "tsx scripts/seed.ts",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "deploy:hosting": "pnpm --filter @novelverse/web build && pnpm check:bundle && node -e \"import('node:fs').then(fs=>{fs.rmSync('firebase/dist',{recursive:true,force:true});fs.cpSync('apps/web/dist','firebase/dist',{recursive:true});})\" && firebase deploy --config firebase/firebase.json --only hosting"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@firebase/rules-unit-testing": "^5.0.0",
+    "eslint": "^9.39.4",
+    "firebase": "^12.10.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1",
+    "vitest": "^4.1.0"
+  }
+}
