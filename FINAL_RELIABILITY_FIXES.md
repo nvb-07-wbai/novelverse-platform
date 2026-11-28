@@ -82,10 +82,10 @@ Tài liệu này ghi nhận chi tiết việc triển khai và kiểm chứng **
 ## 4. Vấn đề / Chặn còn lại (ngoài phạm vi tự động)
 1. **Git commit/push (`M-13`) & Production Deploy:** Theo ràng buộc không commit/push/deploy, cần Owner kiểm tra secret hook (`SEC-15`), commit, push lên GitHub và chạy `firebase deploy --only firestore:rules,firestore:indexes,hosting`.
 2. **Kiểm chứng thiết bị iPhone Safari (`M-15` / `S1`):** Cần đo thực tế trên iPhone (nghe nền 60 phút, khóa màn hình, chuyển app) sau khi deploy.
-3. **Adapter Live HTML (`F-3` / `M-12`):** Hai adapter `faloo` và `bientruyen` cần kiểm chứng thêm bằng `test-adapter` trên chương thật; `faloo` / `bientruyen` / `geihaykogei.com` (`O-1`) đã cấu hình phần tài liệu hướng dẫn, chờ Owner mua tên miền `geihaykogei.com` khi triển khai custom domain.
+3. **Adapter & Tên miền (`M-12`, `O-1`):** Đã kiểm chứng live adapter `faloo` và `bientruyen` trên trang thật; giữ tên miền miễn phí `https://novelverse-2026.web.app` (0đ, loại bỏ tên miền trả phí).
 4. **Giới hạn mock ở Auth test:** Suite worker mock `firebase-admin/auth` `getUser(uid)` do chạy trên `--only firestore` Emulator (không bật Auth Emulator).
 
 ---
 
 ## 5. Trạng thái cuối cùng
-- **PASS WITH ISSUES** — Cả **F-1** (P0) và **F-2** (P1), cùng toàn bộ **N-1..N-6**, đều đã được sửa, kiểm chứng hoàn tất trên local + Firestore Emulator với 0 lỗi ở tất cả 128 tests (`7 + 17 + 40 + 57 + 7`) và build production đạt chuẩn. Các hạng mục còn lại hoàn toàn nằm ở bước vận hành/thiết bị thật của Owner (commit/deploy, kiểm tra iPhone thật, mua domain `O-1`).
+- **PASS WITH ISSUES** — Cả **F-1** (P0) và **F-2** (P1), cùng toàn bộ **N-1..N-6**, đều đã được sửa, kiểm chứng hoàn tất trên local + Firestore Emulator với 0 lỗi ở tất cả 128 tests (`7 + 17 + 40 + 57 + 7`) và build production đạt chuẩn. Các hạng mục còn lại hoàn toàn nằm ở bước nghiệm thu thiết bị thật (kiểm tra iPhone Safari `S1`).

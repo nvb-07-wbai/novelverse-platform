@@ -131,6 +131,6 @@
 - **Tạo trước:** khi đang nghe chương k, đảm bảo có audio cho k..k+N (Owner N = 30, Reader N = 10).
 
 ## Còn mở
-- **O-1 (Đã chốt tên miền, chờ mua & trỏ DNS):** Chủ dự án chốt mở web NovelVerse qua tên miền riêng `https://geihaykogei.com` (hiện DNS còn `NXDOMAIN`, dùng tạm `*.web.app` trong lúc chưa mua tên miền).
+- **O-1 (Đã chốt — 0đ):** Dùng tên miền miễn phí mặc định `https://novelverse-2026.web.app` (`*.web.app` trên Firebase Hosting, loại bỏ phương án mua tên miền riêng để giữ hạ tầng 0đ theo D-03).
 - O-2. Giá trị N và K sau khi có số đo của S1/S2.
 - O-3. Có bật billing Gemini không (D-11).

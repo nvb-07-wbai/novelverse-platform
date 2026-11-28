@@ -22,12 +22,12 @@ pnpm-workspace.yaml  package.json  tsconfig.base.json  .gitignore  .env.example
 ```
 
 ## 3. Thiết lập một lần
-1. **Firebase:** tạo project ở gói Spark, **không liên kết billing**. Bật Auth Google; tạo Firestore tại `asia-southeast1`. Thêm tên miền ủy quyền `<project>.web.app` và `geihaykogei.com` (O-1).
+1. **Firebase:** tạo project ở gói Spark, **không liên kết billing**. Bật Auth Google; tạo Firestore tại `asia-southeast1`. Thêm tên miền ủy quyền `<project>.web.app`.
 2. **Google Cloud (cùng project):**
    - Bật Drive API và Generative Language API.
    - OAuth consent: External, trạng thái Testing, thêm test user.
-   - Tạo OAuth client loại **Web** (origin `https://<project>.web.app`, `https://geihaykogei.com`, `http://localhost:5173`).
-   - Giới hạn Firebase Web API key theo HTTP referrer gồm `https://<project>.web.app/*` và `https://geihaykogei.com/*` (khi đã trỏ tên miền).
+   - Tạo OAuth client loại **Web** (origin `https://<project>.web.app`, `http://localhost:5173`).
+   - Giới hạn Firebase Web API key theo HTTP referrer `https://<project>.web.app/*` (và `http://localhost:5173/*` khi phát triển local).
    - Tạo OAuth client loại **Desktop** (cho worker).
    - Tạo service account vai trò "Cloud Datastore User", tải key về `apps/worker/.secrets/sa.json`.
 3. **Gemini:** tạo API key trong AI Studio, giới hạn chỉ cho Generative Language API, ghi vào `apps/worker/.env`. Xem hạn mức free tier hiện tại của từng model rồi điền `settings/ai.rpm` và `dailyTokenBudget`.
@@ -40,8 +40,6 @@ pnpm-workspace.yaml  package.json  tsconfig.base.json  .gitignore  .env.example
 5. **Task Scheduler** (khi đăng nhập Windows):
    - `apps/worker/scripts/start-sidecar.cmd`;
    - `apps/worker/scripts/start-worker.cmd` (chạy `node dist/cli.js start`).
-6. **Tên miền riêng `geihaykogei.com` (O-1, khi đã mua tên miền):**
-   - Trong **Firebase Console → Hosting → Add custom domain**, nhập `geihaykogei.com` và gắn bản ghi DNS (`TXT` xác minh + `A`) tại nhà đăng ký tên miền để cấp SSL tự động.
 
 ## 4. Triển khai web và rules
 ```
